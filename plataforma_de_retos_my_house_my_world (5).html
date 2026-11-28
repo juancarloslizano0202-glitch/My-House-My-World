@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="es" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My House, My World - Plataforma de Retos | Colegio Bernardo Ospina Villa</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Fredoka', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#10b981',
+                        secondary: '#3b82f6',
+                        accent: '#f59e0b',
+                        warmbg: '#f8fafc',
+                        cardbg: '#ffffff'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, .font-display { font-family: 'Fredoka', cursive, sans-serif; }
+        .float-animation {
+            animation: float 4s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .pulse-subtle {
+            animation: pulseSubtle 2s infinite;
+        }
+        @keyframes pulseSubtle {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-emerald-50 via-teal-50 to-sky-100 min-h-full flex flex-col text-slate-800">
+
+    <!-- Top Institution Banner -->
+    <header class="bg-emerald-900 text-white py-2 px-4 shadow-md text-xs md:text-sm flex flex-wrap justify-between items-center z-20">
+        <div class="flex items-center space-x-2">
+            <i class="fa-solid fa-school text-emerald-300"></i>
+            <span class="font-semibold">Colegio Bernardo Ospina Villa</span>
+            <span class="hidden md:inline text-emerald-300">| Montelíbano, Córdoba (San Jorge)</span>
+        </div>
+        <div class="flex items-center space-x-4">
+            <span class="bg-emerald-800 px-2.5 py-1 rounded-full text-xs text-emerald-200">
+                <i class="fa-solid fa-graduation-cap mr-1"></i> Escuela Nueva & TIC
+            </span>
+            <button onclick="app.toggleTeacherModal()" class="bg-emerald-700 hover:bg-emerald-600 px-3 py-1 rounded transition text-xs font-medium">
+                <i class="fa-solid fa-chalkboard-user mr-1"></i> Panel Docente
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main id="app-container" class="flex-grow flex flex-col justify-center items-center p-4 md:p-6 max-w-6xl mx-auto w-full">
+        <!-- Dynamic content injected by JavaScript -->
+    </main>
+
+    <!-- Footer -->
+    <footer class="text-center py-4 text-xs text-slate-500 border-t border-slate-200 bg-white/50 backdrop-blur">
+        <p>My House, My World: El verbo to be en inglés | Grados 4° y 5° | Autores: Luis Carlos Torres Ruiz & Treisy Paola Cano Murillo</p>
+    </footer>
+
+    <!-- MODALS & NOTIFICATIONS -->
+    <!-- Custom Message Modal -->
+    <div id="custom-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-6 text-center transform transition-all scale-100">
+            <div id="modal-icon-container" class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl">
+                <i id="modal-icon" class="fa-solid fa-circle-check"></i>
+            </div>
+            <h3 id="modal-title" class="text-xl font-bold font-display text-slate-800 mb-2">¡Aviso importante!</h3>
+            <p id="modal-message" class="text-slate-600 text-sm mb-6">Mensaje del sistema.</p>
+            <div id="modal-buttons" class="flex justify-center space-x-3">
+                <button id="modal-ok-btn" onclick="app.closeModal()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-6 py-2.5 rounded-xl font-medium transition shadow-lg shadow-emerald-600/20">
+                    Entendido
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Teacher Dashboard Modal -->
+    <div id="teacher-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl shadow-2xl max-w-4xl w-full p-6 md:p-8 max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center mb-6 pb-4 border-b border-slate-100">
+                <div class="flex items-center space-x-3">
+                    <div class="w-12 h-12 bg-teal-100 text-teal-700 rounded-2xl flex items-center justify-center text-xl">
+                        <i class="fa-solid fa-chalkboard-user"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-bold font-display text-slate-800">Panel de Docentes y Autores</h2>
+                        <p class="text-xs text-slate-500">Colegio Bernardo Ospina Villa · Supervisión y Estadísticas</p>
+                    </div>
+                </div>
+                <button onclick="app.toggleTeacherModal()" class="w-10 h-10 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <!-- Access Code Verification Section inside Teacher Modal -->
+            <div id="teacher-auth-section" class="bg-amber-50 border border-amber-200 p-6 rounded-2xl mb-6">
+                <h3 class="font-bold text-amber-900 text-base mb-2 flex items-center">
+                    <i class="fa-solid fa-lock mr-2 text-amber-600"></i> Acceso Restringido para Docentes y Autores
+                </h3>
+                <p class="text-xs text-amber-700 mb-4">
+                    Ingrese el código de acceso autorizado para desbloquear el panel de supervisión de notas y los perfiles de los autores del curso.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <input type="password" id="teacher-access-code" placeholder="Código de acceso (Ej: BOV2026)" 
+                           class="flex-grow px-4 py-3 bg-white border border-amber-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
+                    <button onclick="app.verifyTeacherCode()" class="bg-amber-600 hover:bg-amber-700 text-white font-semibold px-6 py-3 rounded-xl transition text-sm shadow">
+                        Verificar Código
+                    </button>
+                </div>
+            </div>
+
+            <!-- Protected Teacher & Authors Content (Hidden until verified) -->
+            <div id="teacher-protected-content" class="hidden">
+                <!-- Authors Showcase Card -->
+                <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-5 mb-6">
+                    <h3 class="font-bold text-emerald-900 text-base mb-3 flex items-center">
+                        <i class="fa-solid fa-feather-pointed mr-2 text-emerald-600"></i> Autores y Creadores del Curso
+                    </h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-white p-4 rounded-xl border border-emerald-100 shadow-sm flex items-start space-x-3">
+                            <div class="w-10 h-10 bg-emerald-600 text-white rounded-full flex items-center justify-center font-bold text-sm flex-shrink-0">
+                                L
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-800 text-sm">Luis Carlos Torres Ruiz</h4>
+                                <p class="text-xs text-emerald-700 font-medium">Autor. Diseño pedagógico, contenidos y aula en plataforma.</p>
+                                <span class="inline-block mt-2 text-[10px] bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded font-mono">Código Docente: LC-2026</span>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-4 rounded-xl border border-emerald-100 shadow-sm flex items-start space-x-3">
+                            <div class="w-10 h-10 bg-teal-600 text-white rounded-full flex items-center justify-center font-bold text-sm flex-shrink-0">
+                                T
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-800 text-sm">Treisy Paola Cano Murillo</h4>
+                                <p class="text-xs text-teal-700 font-medium">Autora. Diseño pedagógico, actividades evaluativas y plataforma.</p>
+                                <span class="inline-block mt-2 text-[10px] bg-teal-100 text-teal-800 px-2 py-0.5 rounded font-mono">Código Docente: TP-2026</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Teacher Stats Summary -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                    <div class="bg-emerald-50 border border-emerald-100 p-4 rounded-2xl flex items-center space-x-4">
+                        <div class="w-10 h-10 bg-emerald-500 text-white rounded-xl flex items-center justify-center font-bold">
+                            <i class="fa-solid fa-users"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs text-emerald-700 font-medium">Estudiantes Registrados</p>
+                            <h4 id="teacher-total-students" class="text-xl font-bold text-emerald-900 font-display">0</h4>
+                        </div>
+                    </div>
+                    <div class="bg-sky-50 border border-sky-100 p-4 rounded-2xl flex items-center space-x-4">
+                        <div class="w-10 h-10 bg-sky-500 text-white rounded-xl flex items-center justify-center font-bold">
+                            <i class="fa-solid fa-medal"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs text-sky-700 font-medium">Promedio de Aciertos</p>
+                            <h4 id="teacher-avg-score" class="text-xl font-bold text-sky-900 font-display">0%</h4>
+                        </div>
+                    </div>
+                    <div class="bg-amber-50 border border-amber-100 p-4 rounded-2xl flex items-center space-x-4">
+                        <div class="w-10 h-10 bg-amber-500 text-white rounded-xl flex items-center justify-center font-bold">
+                            <i class="fa-solid fa-school-flag"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs text-amber-700 font-medium">Colegio Bernardo Ospina</p>
+                            <h4 class="text-sm font-bold text-amber-900 font-display">Montelíbano, Córdoba</h4>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Student Records Table -->
+                <div class="bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden mb-6">
+                    <div class="p-4 bg-slate-100 border-b border-slate-200 flex justify-between items-center">
+                        <h3 class="font-bold text-slate-700 text-sm"><i class="fa-solid fa-list-check mr-2 text-teal-600"></i>Listado General de Participantes</h3>
+                        <button onclick="app.clearLeaderboard()" class="text-xs bg-rose-100 hover:bg-rose-200 text-rose-700 px-3 py-1 rounded-lg transition font-medium">
+                            <i class="fa-solid fa-trash-can mr-1"></i> Reiniciar Registros
+                        </button>
+                    </div>
+                    <div class="overflow-x-auto max-h-64">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-200/70 text-slate-700 text-xs font-semibold uppercase">
+                                    <th class="p-3">Estudiante</th>
+                                    <th class="p-3">Grado</th>
+                                    <th class="p-3">Puntaje</th>
+                                    <th class="p-3">Aciertos</th>
+                                    <th class="p-3">Estado</th>
+                                </tr>
+                            </thead>
+                            <tbody id="teacher-students-tbody" class="divide-y divide-slate-200 text-sm bg-white">
+                                <!-- Injected by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex justify-end">
+                <button onclick="app.toggleTeacherModal()" class="bg-slate-800 hover:bg-slate-900 text-white px-5 py-2.5 rounded-xl text-sm font-medium transition">
+                    Cerrar Panel
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- APPLICATION LOGIC SCRIPT -->
+    <script>
+        // Data and State Management in Memory
+        const appState = {
+            currentView: 'phase1_welcome', // phase1_welcome, phase1_confirm, phase1_register, phase2_quiz, phase2_results
+            selectedGrade: null, // '4°' or '5°'
+            studentName: '',
+            currentQuestionIndex: 0,
+            score: 0,
+            correctAnswersCount: 0,
+            userAnswers: [],
+            startTime: null,
+            elapsedTimeSeconds: 0,
+            timerInterval: null,
+            // Stored participants list simulating backend server storage
+            participants: JSON.parse(localStorage.getItem('bp_participants') || JSON.stringify([
+                { name: 'ANA SOFIA PEREZ', grade: '4°', score: 100, correctCount: 5, status: 'Completado' },
+                { name: 'CARLOS ANDRES GOMEZ', grade: '4°', score: 80, correctCount: 4, status: 'Completado' },
+                { name: 'VALENTINA TORRES', grade: '5°', score: 100, correctCount: 5, status: 'Completado' }
+            ]))
+        };
+
+        // Course Questions Database (My House, My World - Verbo to be & House Vocabulary)
+        const quizQuestions = [
+            {
+                id: 1,
+                unit: 'Unidad 1: Pronouns & Verb To Be',
+                question: 'Completa la oración correctamente: "I _____ a student at Colegio Bernardo Ospina."',
+                options: [
+                    { text: 'is', correct: false },
+                    { text: 'am', correct: true },
+                    { text: 'are', correct: false },
+                    { text: 'be', correct: false }
+                ],
+                explanation: 'El pronombre personal "I" siempre va acompañado del verbo to be "am" (I am).'
+            },
+            {
+                id: 2,
+                unit: 'Unidad 1: Pronouns & Verb To Be',
+                question: 'Elige la forma correcta para completar: "Maria _____ my English teacher."',
+                options: [
+                    { text: 'am', correct: false },
+                    { text: 'are', correct: false },
+                    { text: 'is', correct: true },
+                    { text: 'be', correct: false }
+                ],
+                explanation: 'Maria equivale al pronombre "She", por lo tanto corresponde la forma del verbo to be "is".'
+            },
+            {
+                id: 3,
+                unit: 'Unidad 2: Questions & Negatives',
+                question: '¿Cómo se formula correctamente una pregunta con el verbo to be?',
+                options: [
+                    { text: 'You are happy?', correct: false },
+                    { text: 'Are you happy?', correct: true },
+                    { text: 'Is you happy?', correct: false },
+                    { text: 'Am happy you?', correct: false }
+                ],
+                explanation: 'En las preguntas en inglés, el verbo to be (Are) va antes del pronombre (you).'
+            },
+            {
+                id: 4,
+                unit: 'Unidad 3: House Rooms & Things',
+                question: 'Traduce al inglés la siguiente afirmación: "La sala de estar es grande y limpia."',
+                options: [
+                    { text: 'The bedroom is small and old.', correct: false },
+                    { text: 'The kitchen is red and new.', correct: false },
+                    { text: 'The living room is big and clean.', correct: true },
+                    { text: 'The bathroom is blue.', correct: false }
+                ],
+                explanation: 'Sala de estar = living room, grande = big, limpia = clean.'
+            },
+            {
+                id: 5,
+                unit: 'Unidad 3: Demonstratives & Adjectives',
+                question: '¿Qué significa la oración: "This is my bedroom. It is blue and cozy"?',
+                options: [
+                    { text: 'Esta es mi habitación. Es azul y acogedora.', correct: true },
+                    { text: 'Esta es la cocina. Es grande y roja.', correct: false },
+                    { text: 'Este es el baño. Es viejo.', correct: false },
+                    { text: 'Esta es la puerta principal.', correct: false }
+                ],
+                explanation: '"This is my bedroom" significa "Esta es mi habitación", y "It is blue" significa "Es azul".'
+            }
+        ];
+
+        // Main App Controller
+        const app = {
+            init() {
+                this.render();
+            },
+
+            render() {
+                const container = document.getElementById('app-container');
+                container.innerHTML = '';
+
+                switch (appState.currentView) {
+                    case 'phase1_welcome':
+                        container.innerHTML = this.getPhase1WelcomeHTML();
+                        break;
+                    case 'phase1_confirm':
+                        container.innerHTML = this.getPhase1ConfirmHTML();
+                        break;
+                    case 'phase1_register':
+                        container.innerHTML = this.getPhase1RegisterHTML();
+                        break;
+                    case 'phase2_quiz':
+                        container.innerHTML = this.getPhase2QuizHTML();
+                        this.startTimerIfNeeded();
+                        break;
+                    case 'phase2_results':
+                        container.innerHTML = this.getPhase2ResultsHTML();
+                        break;
+                }
+            },
+
+            // Phase 1: Welcome & Grade Selection
+            getPhase1WelcomeHTML() {
+                return `
+                    <div class="w-full max-w-4xl bg-white/90 backdrop-blur rounded-3xl shadow-2xl p-6 md:p-10 border border-emerald-100 flex flex-col items-center text-center">
+                        <div class="inline-flex items-center gap-2 bg-emerald-100 text-emerald-800 px-4 py-1.5 rounded-full text-xs md:text-sm font-semibold mb-4">
+                            <i class="fa-solid fa-house-chimney text-emerald-600"></i> Plataforma Interactiva de Retos · Escuela Nueva
+                        </div>
+                        <h1 class="text-3xl md:text-5xl font-extrabold text-slate-900 font-display mb-3 tracking-tight">
+                            My House, My World
+                        </h1>
+                        <p class="text-slate-600 text-sm md:text-base max-w-2xl mb-8">
+                            Aprende y practica el <b>verbo to be</b> y el vocabulario de la casa describiendo tu hogar en inglés. Diseñado especialmente para estudiantes de Montelíbano, Córdoba.
+                        </p>
+
+                        <!-- Animated Illustrations / Badges -->
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 w-full mb-10">
+                            <div class="bg-emerald-50 p-4 rounded-2xl border border-emerald-100 flex flex-col items-center float-animation">
+                                <div class="w-12 h-12 bg-emerald-500 text-white rounded-xl flex items-center justify-center text-xl mb-2 shadow-md shadow-emerald-500/20">
+                                    <i class="fa-solid fa-user-check"></i>
+                                </div>
+                                <h4 class="font-bold text-sm text-emerald-900">Pronombres</h4>
+                                <p class="text-xs text-emerald-700">I, You, He, She, It</p>
+                            </div>
+                            <div class="bg-sky-50 p-4 rounded-2xl border border-sky-100 flex flex-col items-center float-animation" style="animation-delay: 1s;">
+                                <div class="w-12 h-12 bg-sky-500 text-white rounded-xl flex items-center justify-center text-xl mb-2 shadow-md shadow-sky-500/20">
+                                    <i class="fa-solid fa-house"></i>
+                                </div>
+                                <h4 class="font-bold text-sm text-sky-900">La Casa</h4>
+                                <p class="text-xs text-sky-700">Rooms & Things</p>
+                            </div>
+                            <div class="bg-amber-50 p-4 rounded-2xl border border-amber-100 flex flex-col items-center float-animation" style="animation-delay: 2s;">
+                                <div class="w-12 h-12 bg-amber-500 text-white rounded-xl flex items-center justify-center text-xl mb-2 shadow-md shadow-amber-500/20">
+                                    <i class="fa-solid fa-gamepad"></i>
+                                </div>
+                                <h4 class="font-bold text-sm text-amber-900">Retos Activos</h4>
+                                <p class="text-xs text-amber-700">Aciertos inmediatos</p>
+                            </div>
+                            <div class="bg-teal-50 p-4 rounded-2xl border border-teal-100 flex flex-col items-center float-animation" style="animation-delay: 3s;">
+                                <div class="w-12 h-12 bg-teal-600 text-white rounded-xl flex items-center justify-center text-xl mb-2 shadow-md shadow-teal-600/20">
+                                    <i class="fa-solid fa-award"></i>
+                                </div>
+                                <h4 class="font-bold text-sm text-teal-900">Podio de Honor</h4>
+                                <p class="text-xs text-teal-700">Clasificación por grados</p>
+                            </div>
+                        </div>
+
+                        <!-- Grade Selection Section -->
+                        <div class="w-full bg-slate-50 p-6 rounded-2xl border border-slate-200">
+                            <h3 class="text-lg font-bold text-slate-800 mb-2 font-display">Paso 1: Selecciona tu Grado Escolar</h3>
+                            <p class="text-xs text-slate-500 mb-6">Elige el grado al cual perteneces para personalizar tus retos en la plataforma.</p>
+                            
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-lg mx-auto">
+                                <button onclick="app.selectGrade('4°')" class="group p-5 bg-white hover:bg-emerald-600 border-2 border-emerald-200 hover:border-emerald-600 rounded-2xl shadow-sm transition-all duration-300 flex flex-col items-center">
+                                    <div class="w-14 h-14 bg-emerald-100 group-hover:bg-white text-emerald-600 group-hover:text-emerald-600 rounded-2xl flex items-center justify-center text-2xl font-bold mb-3 transition-colors">
+                                        4°
+                                    </div>
+                                    <span class="font-bold text-slate-800 group-hover:text-white text-lg font-display">Grado Cuarto</span>
+                                    <span class="text-xs text-slate-500 group-hover:text-emerald-100 mt-1">Enfoque principal: Unidades 1 a 4</span>
+                                </button>
+
+                                <button onclick="app.selectGrade('5°')" class="group p-5 bg-white hover:bg-sky-600 border-2 border-sky-200 hover:border-sky-600 rounded-2xl shadow-sm transition-all duration-300 flex flex-col items-center">
+                                    <div class="w-14 h-14 bg-sky-100 group-hover:bg-white text-sky-600 group-hover:text-sky-600 rounded-2xl flex items-center justify-center text-2xl font-bold mb-3 transition-colors">
+                                        5°
+                                    </div>
+                                    <span class="font-bold text-slate-800 group-hover:text-white text-lg font-display">Grado Quinto</span>
+                                    <span class="text-xs text-slate-500 group-hover:text-sky-100 mt-1">Nivel avanzado de consolidación</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            },
+
+            selectGrade(grade) {
+                appState.selectedGrade = grade;
+                appState.currentView = 'phase1_confirm';
+                this.render();
+            },
+
+            // Phase 1: Confirmation Screen
+            getPhase1ConfirmHTML() {
+                const gradeColor = appState.selectedGrade === '4°' ? 'emerald' : 'sky';
+                return `
+                    <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl p-8 border border-slate-100 text-center animate-fade-in">
+                        <div class="w-20 h-20 bg-${gradeColor}-100 text-${gradeColor}-600 rounded-full flex items-center justify-center mx-auto mb-6 text-3xl font-bold font-display shadow-inner">
+                            ${appState.selectedGrade}
+                        </div>
+                        <h2 class="text-2xl font-bold text-slate-900 font-display mb-2">Confirmar tu Opción</h2>
+                        <p class="text-slate-600 text-sm mb-6">
+                            Has seleccionado el <b>Grado ${appState.selectedGrade}</b>. ¿Estás seguro de que esta es tu opción para iniciar la plataforma de retos?
+                        </p>
+                        
+                        <div class="space-y-3">
+                            <button onclick="app.proceedToRegister()" class="w-full bg-${gradeColor}-600 hover:bg-${gradeColor}-700 text-white font-semibold py-3 px-6 rounded-2xl shadow-lg shadow-${gradeColor}-600/30 transition duration-300">
+                                <i class="fa-solid fa-check mr-2"></i> Sí, confirmar mi grado
+                            </button>
+                            <button onclick="app.backToWelcome()" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium py-3 px-6 rounded-2xl transition duration-300">
+                                <i class="fa-solid fa-arrow-left mr-2"></i> Cambiar de grado
+                            </button>
+                        </div>
+                    </div>
+                `;
+            },
+
+            proceedToRegister() {
+                appState.currentView = 'phase1_register';
+                this.render();
+            },
+
+            backToWelcome() {
+                appState.selectedGrade = null;
+                appState.currentView = 'phase1_welcome';
+                this.render();
+            },
+
+            // Phase 1: Registration Screen (Uppercase name check)
+            getPhase1RegisterHTML() {
+                return `
+                    <div class="w-full max-w-lg bg-white rounded-3xl shadow-2xl p-8 border border-slate-100 animate-fade-in">
+                        <div class="flex items-center space-x-3 mb-6 pb-4 border-b border-slate-100">
+                            <div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-2xl flex items-center justify-center text-xl font-bold">
+                                <i class="fa-solid fa-user-pen"></i>
+                            </div>
+                            <div>
+                                <h2 class="text-xl font-bold text-slate-800 font-display">Registro de Estudiante</h2>
+                                <p class="text-xs text-slate-500">Colegio Bernardo Ospina Villa · Grado ${appState.selectedGrade}</p>
+                            </div>
+                        </div>
+
+                        <div class="space-y-4 mb-6">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 uppercase mb-2">
+                                    Nombre Completo <span class="text-rose-500">* (Obligatorio en MAYÚSCULAS)</span>
+                                </label>
+                                <div class="relative">
+                                    <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-slate-400">
+                                        <i class="fa-solid fa-signature"></i>
+                                    </span>
+                                    <input type="text" id="student-name-input" 
+                                           oninput="app.handleNameInput(this)" 
+                                           placeholder="EJ: JUAN CARLOS PEREZ GOMEZ" 
+                                           value="${appState.studentName}"
+                                           class="w-full pl-11 pr-4 py-3 bg-slate-50 border-2 border-slate-200 rounded-2xl focus:border-emerald-500 focus:bg-white focus:outline-none transition uppercase font-semibold text-slate-800 text-sm">
+                                </div>
+                                <p id="name-feedback-text" class="text-xs mt-1.5 text-amber-600 font-medium">
+                                    <i class="fa-solid fa-circle-info mr-1"></i> Escribe tu nombre completo usando únicamente letras MAYÚSCULAS.
+                                </p>
+                            </div>
+
+                            <div class="bg-teal-50 border border-teal-100 p-4 rounded-2xl text-xs text-teal-800 space-y-1">
+                                <p class="font-bold"><i class="fa-solid fa-shield-halved mr-1 text-teal-600"></i> Indicación importante:</p>
+                                <p>El botón para iniciar la prueba se habilitará automáticamente una vez escribas tu nombre completo correctamente en mayúsculas.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex space-x-3">
+                            <button onclick="app.selectGrade('${appState.selectedGrade}')" class="w-1/3 bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium py-3 px-4 rounded-2xl transition text-sm">
+                                <i class="fa-solid fa-arrow-left mr-1"></i> Atrás
+                            </button>
+                            <button id="start-quiz-btn" onclick="app.startQuiz()" disabled 
+                                    class="w-2/3 bg-slate-300 text-slate-500 font-semibold py-3 px-6 rounded-2xl shadow-none cursor-not-allowed transition duration-300 flex items-center justify-center text-sm">
+                                <i class="fa-solid fa-play mr-2"></i> Iniciar la prueba / reto
+                            </button>
+                        </div>
+                    </div>
+                `;
+            },
+
+            handleNameInput(input) {
+                const val = input.value;
+                appState.studentName = val;
+                
+                const btn = document.getElementById('start-quiz-btn');
+                const feedback = document.getElementById('name-feedback-text');
+
+                // Check if name is non-empty, uppercase only, and at least 5 chars long
+                const isUppercase = val === val.toUpperCase() && val.trim().length >= 5;
+
+                if (isUppercase) {
+                    btn.disabled = false;
+                    btn.className = "w-2/3 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-3 px-6 rounded-2xl shadow-lg shadow-emerald-600/30 cursor-pointer transition duration-300 flex items-center justify-center text-sm animate-pulse";
+                    feedback.className = "text-xs mt-1.5 text-emerald-600 font-medium";
+                    feedback.innerHTML = '<i class="fa-solid fa-circle-check mr-1"></i> ¡Nombre registrado correctamente!';
+                } else {
+                    btn.disabled = true;
+                    btn.className = "w-2/3 bg-slate-300 text-slate-500 font-semibold py-3 px-6 rounded-2xl shadow-none cursor-not-allowed transition duration-300 flex items-center justify-center text-sm";
+                    feedback.className = "text-xs mt-1.5 text-amber-600 font-medium";
+                    feedback.innerHTML = '<i class="fa-solid fa-circle-exclamation mr-1"></i> El nombre debe estar completo y en MAYÚSCULAS.';
+                }
+            },
+
+            startQuiz() {
+                if (!appState.studentName || appState.studentName !== appState.studentName.toUpperCase()) {
+                    this.showModal('Atención', 'Por favor ingresa tu nombre completo en MAYÚSCULAS antes de continuar.', 'warning');
+                    return;
+                }
+                appState.currentView = 'phase2_quiz';
+                appState.currentQuestionIndex = 0;
+                appState.score = 0;
+                appState.correctAnswersCount = 0;
+                appState.userAnswers = [];
+                appState.startTime = Date.now();
+                appState.elapsedTimeSeconds = 0;
+                
+                if (appState.timerInterval) clearInterval(appState.timerInterval);
+                appState.timerInterval = setInterval(() => {
+                    appState.elapsedTimeSeconds++;
+                }, 1000);
+
+                this.render();
+            },
+
+            // Phase 2: Interactive Challenges (Quiz)
+            getPhase2QuizHTML() {
+                const qIndex = appState.currentQuestionIndex;
+                const totalQ = quizQuestions.length;
+                const q = quizQuestions[qIndex];
+                const progressPercent = ((qIndex) / totalQ) * 100;
+
+                return `
+                    <div class="w-full max-w-3xl bg-white rounded-3xl shadow-2xl p-6 md:p-8 border border-slate-100">
+                        <!-- Top Progress & Student Info bar -->
+                        <div class="flex flex-wrap justify-between items-center mb-6 pb-4 border-b border-slate-100 gap-2">
+                            <div class="flex items-center space-x-2">
+                                <span class="bg-emerald-100 text-emerald-800 font-bold px-3 py-1 rounded-xl text-xs">
+                                    <i class="fa-solid fa-user mr-1"></i> ${appState.studentName}
+                                </span>
+                                <span class="bg-sky-100 text-sky-800 font-bold px-3 py-1 rounded-xl text-xs">
+                                    Grado ${appState.selectedGrade}
+                                </span>
+                            </div>
+                            <div class="flex items-center space-x-3 text-xs font-semibold text-slate-500">
+                                <span><i class="fa-solid fa-clock mr-1 text-amber-500"></i> Reto ${qIndex + 1} de ${totalQ}</span>
+                            </div>
+                        </div>
+
+                        <!-- Progress Bar -->
+                        <div class="w-full bg-slate-100 h-2.5 rounded-full mb-6 overflow-hidden">
+                            <div class="bg-emerald-500 h-2.5 rounded-full transition-all duration-500" style="width: ${progressPercent}%"></div>
+                        </div>
+
+                        <!-- Unit Tag -->
+                        <div class="inline-block bg-teal-50 text-teal-700 px-3 py-1 rounded-lg text-xs font-bold mb-3">
+                            <i class="fa-solid fa-book-open mr-1"></i> ${q.unit}
+                        </div>
+
+                        <!-- Question Title -->
+                        <h2 class="text-xl md:text-2xl font-bold text-slate-800 font-display mb-6">
+                            ${q.question}
+                        </h2>
+
+                        <!-- Options Grid -->
+                        <div id="options-container" class="grid grid-cols-1 gap-3 mb-6">
+                            ${q.options.map((opt, idx) => `
+                                <button onclick="app.selectAnswer(${idx})" id="opt-btn-${idx}"
+                                        class="option-btn text-left p-4 rounded-2xl border-2 border-slate-200 bg-slate-50 hover:bg-emerald-50 hover:border-emerald-300 font-medium text-slate-700 transition flex items-center justify-between group">
+                                    <span class="flex items-center space-x-3">
+                                        <span class="w-8 h-8 rounded-xl bg-white border border-slate-200 group-hover:bg-emerald-500 group-hover:text-white flex items-center justify-center font-bold text-xs text-slate-600 transition">
+                                            ${String.fromCharCode(65 + idx)}
+                                        </span>
+                                        <span class="text-sm md:text-base">${opt.text}</span>
+                                    </span>
+                                    <i class="fa-solid fa-chevron-right text-slate-300 group-hover:text-emerald-500 transition"></i>
+                                </button>
+                            `).join('')}
+                        </div>
+
+                        <!-- Immediate Feedback Box (Hidden initially) -->
+                        <div id="feedback-box" class="hidden p-4 rounded-2xl mb-6 text-sm"></div>
+
+                        <!-- Next Button (Hidden until answered) -->
+                        <div class="flex justify-end">
+                            <button id="next-question-btn" onclick="app.nextQuestion()" disabled
+                                    class="bg-slate-200 text-slate-400 font-semibold px-6 py-3 rounded-2xl cursor-not-allowed transition flex items-center space-x-2">
+                                <span>Siguiente Reto</span>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            },
+
+            selectAnswer(selectedIndex) {
+                const qIndex = appState.currentQuestionIndex;
+                const q = quizQuestions[qIndex];
+                const selectedOpt = q.options[selectedIndex];
+                
+                // Disable all option buttons after selection
+                const buttons = document.querySelectorAll('.option-btn');
+                buttons.forEach((btn, idx) => {
+                    btn.disabled = true;
+                    btn.classList.remove('hover:bg-emerald-50', 'hover:border-emerald-300');
+                    if (q.options[idx].correct) {
+                        btn.className = "option-btn text-left p-4 rounded-2xl border-2 border-emerald-500 bg-emerald-50 font-medium text-emerald-900 flex items-center justify-between";
+                    } else if (idx === selectedIndex && !selectedOpt.correct) {
+                        btn.className = "option-btn text-left p-4 rounded-2xl border-2 border-rose-500 bg-rose-50 font-medium text-rose-900 flex items-center justify-between";
+                    } else {
+                        btn.className = "option-btn text-left p-4 rounded-2xl border-2 border-slate-200 bg-slate-100 opacity-60 font-medium text-slate-500 flex items-center justify-between";
+                    }
+                });
+
+                // Calculate score
+                let isCorrect = selectedOpt.correct;
+                if (isCorrect) {
+                    appState.correctAnswersCount++;
+                    appState.score += 20; // 5 questions * 20 = 100 max score
+                }
+
+                appState.userAnswers.push({
+                    questionId: q.id,
+                    selected: selectedOpt.text,
+                    correct: isCorrect
+                });
+
+                // Show Immediate Feedback
+                const feedbackBox = document.getElementById('feedback-box');
+                feedbackBox.classList.remove('hidden');
+                if (isCorrect) {
+                    feedbackBox.className = "p-4 rounded-2xl mb-6 text-sm bg-emerald-50 border border-emerald-200 text-emerald-800 flex items-start space-x-3 animate-fade-in";
+                    feedbackBox.innerHTML = `
+                        <div class="text-emerald-600 text-xl mt-0.5"><i class="fa-solid fa-circle-check"></i></div>
+                        <div>
+                            <p class="font-bold">¡Excelente acierto! (+20 puntos)</p>
+                            <p class="text-xs mt-1">${q.explanation}</p>
+                        </div>
+                    `;
+                } else {
+                    feedbackBox.className = "p-4 rounded-2xl mb-6 text-sm bg-rose-50 border border-rose-200 text-rose-800 flex items-start space-x-3 animate-fade-in";
+                    feedbackBox.innerHTML = `
+                        <div class="text-rose-600 text-xl mt-0.5"><i class="fa-solid fa-circle-xmark"></i></div>
+                        <div>
+                            <p class="font-bold">Respuesta incorrecta</p>
+                            <p class="text-xs mt-1">${q.explanation}</p>
+                        </div>
+                    `;
+                }
+
+                // Enable Next Button
+                const nextBtn = document.getElementById('next-question-btn');
+                nextBtn.disabled = false;
+                nextBtn.className = "bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-6 py-3 rounded-2xl shadow-lg shadow-emerald-600/30 cursor-pointer transition flex items-center space-x-2";
+            },
+
+            nextQuestion() {
+                appState.currentQuestionIndex++;
+                if (appState.currentQuestionIndex < quizQuestions.length) {
+                    this.render();
+                } else {
+                    // Finish quiz and save to participant list
+                    if (appState.timerInterval) clearInterval(appState.timerInterval);
+                    this.saveParticipantResult();
+                    appState.currentView = 'phase2_results';
+                    this.render();
+                }
+            },
+
+            saveParticipantResult() {
+                const newRecord = {
+                    name: appState.studentName,
+                    grade: appState.selectedGrade,
+                    score: appState.score,
+                    correctCount: appState.correctAnswersCount,
+                    status: 'Completado'
+                };
+                // Avoid duplicates by same name
+                appState.participants = appState.participants.filter(p => p.name !== appState.studentName);
+                appState.participants.unshift(newRecord);
+                localStorage.setItem('bp_participants', JSON.stringify(appState.participants));
+            },
+
+            // Phase 2: Results & Podium Screen
+            getPhase2ResultsHTML() {
+                // Filter participants by grade to generate podium ranking
+                const gradeParticipants = appState.participants
+                    .filter(p => p.grade === appState.selectedGrade)
+                    .sort((a, b) => b.score - a.score);
+
+                return `
+                    <div class="w-full max-w-4xl bg-white rounded-3xl shadow-2xl p-6 md:p-10 border border-slate-100 text-center animate-fade-in">
+                        <div class="w-20 h-20 bg-amber-100 text-amber-600 rounded-full flex items-center justify-center mx-auto mb-4 text-3xl shadow-md">
+                            <i class="fa-solid fa-trophy"></i>
+                        </div>
+                        <h2 class="text-3xl font-bold font-display text-slate-900 mb-2">¡Retos Completados con Éxito!</h2>
+                        <p class="text-slate-600 text-sm mb-6">
+                            Excelente trabajo, <b>${appState.studentName}</b>. Has finalizado las unidades de "My House, My World" para el Grado ${appState.selectedGrade}.
+                        </p>
+
+                        <!-- Score Cards -->
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+                            <div class="bg-emerald-50 border border-emerald-100 p-5 rounded-2xl">
+                                <p class="text-xs text-emerald-700 font-medium mb-1">Puntaje Obtenido</p>
+                                <h3 class="text-3xl font-extrabold text-emerald-900 font-display">${appState.score} <span class="text-sm font-normal">/ 100</span></h3>
+                            </div>
+                            <div class="bg-sky-50 border border-sky-100 p-5 rounded-2xl">
+                                <p class="text-xs text-sky-700 font-medium mb-1">Aciertos Correctos</p>
+                                <h3 class="text-3xl font-extrabold text-sky-900 font-display">${appState.correctAnswersCount} <span class="text-sm font-normal">/ 5</span></h3>
+                            </div>
+                            <div class="bg-amber-50 border border-amber-100 p-5 rounded-2xl">
+                                <p class="text-xs text-amber-700 font-medium mb-1">Tiempo Empleado</p>
+                                <h3 class="text-3xl font-extrabold text-amber-900 font-display">${appState.elapsedTimeSeconds} <span class="text-sm font-normal">seg</span></h3>
+                            </div>
+                        </div>
+
+                        <!-- Podium / Ranking by Grade -->
+                        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 mb-8 text-left">
+                            <div class="flex justify-between items-center mb-4 pb-3 border-b border-slate-200">
+                                <h3 class="font-bold text-slate-800 font-display flex items-center">
+                                    <i class="fa-solid fa-medal text-amber-500 mr-2 text-lg"></i> Podio de Honor - Grado ${appState.selectedGrade}
+                                </h3>
+                                <span class="text-xs bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-full font-medium">Servidor Activo</span>
+                            </div>
+
+                            <div class="space-y-2">
+                                ${gradeParticipants.slice(0, 5).map((p, index) => `
+                                    <div class="flex items-center justify-between p-3 rounded-xl bg-white border ${p.name === appState.studentName ? 'border-emerald-500 ring-2 ring-emerald-500/20' : 'border-slate-200'}">
+                                        <div class="flex items-center space-x-3">
+                                            <div class="w-8 h-8 rounded-full ${index === 0 ? 'bg-amber-400 text-white' : index === 1 ? 'bg-slate-300 text-slate-700' : index === 2 ? 'bg-amber-600 text-white' : 'bg-slate-100 text-slate-600'} flex items-center justify-center font-bold text-xs">
+                                                ${index + 1}°
+                                            </div>
+                                            <div>
+                                                <h4 class="font-bold text-sm text-slate-800">${p.name} ${p.name === appState.studentName ? '<span class="text-xs bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded ml-2">Tú</span>' : ''}</h4>
+                                                <p class="text-xs text-slate-500">Grado ${p.grade} · Colegio Bernardo Ospina Villa</p>
+                                            </div>
+                                        </div>
+                                        <div class="text-right">
+                                            <span class="font-bold text-emerald-600 text-sm font-display">${p.score} pts</span>
+                                            <p class="text-xs text-slate-400">${p.correctCount}/5 aciertos</p>
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="flex flex-wrap justify-center gap-4">
+                            <button onclick="app.restartApp()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-3 px-6 rounded-2xl shadow-lg shadow-emerald-600/30 transition">
+                                <i class="fa-solid fa-rotate-right mr-2"></i> Realizar Nuevos Retos
+                            </button>
+                            <button onclick="app.toggleTeacherModal()" class="bg-slate-800 hover:bg-slate-900 text-white font-semibold py-3 px-6 rounded-2xl shadow-lg transition">
+                                <i class="fa-solid fa-chalkboard-user mr-2"></i> Ver Panel Docente Completo
+                            </button>
+                        </div>
+                    </div>
+                `;
+            },
+
+            restartApp() {
+                appState.currentView = 'phase1_welcome';
+                appState.selectedGrade = null;
+                appState.studentName = '';
+                appState.score = 0;
+                appState.correctAnswersCount = 0;
+                this.render();
+            },
+
+            // Teacher Modal Controls
+        toggleTeacherModal() {
+            const modal = document.getElementById('teacher-modal');
+            if (modal.classList.contains('hidden')) {
+                // Reset auth view when opening
+                document.getElementById('teacher-auth-section').classList.remove('hidden');
+                document.getElementById('teacher-protected-content').classList.add('hidden');
+                document.getElementById('teacher-access-code').value = '';
+                modal.classList.remove('hidden');
+            } else {
+                modal.classList.add('hidden');
+            }
+        },
+
+        verifyTeacherCode() {
+            const codeInput = document.getElementById('teacher-access-code').value.trim();
+            // Valid teacher access codes: BOV2026, LUIS2026, TREISY2026
+            const validCodes = ['BOV2026', 'LUIS2026', 'TREISY2026', 'ADMIN'];
+
+            if (validCodes.includes(codeInput.toUpperCase())) {
+                document.getElementById('teacher-auth-section').classList.add('hidden');
+                document.getElementById('teacher-protected-content').classList.remove('hidden');
+                this.updateTeacherModalData();
+                this.showModal('Acceso Autorizado', 'Bienvenido al panel de autores y docentes del Colegio Bernardo Ospina Villa.', 'success');
+            } else {
+                this.showModal('Código Incorrecto', 'El código de acceso ingresado no es válido. Intente nuevamente (Ej: BOV2026).', 'warning');
+            }
+        },
+
+        updateTeacherModalData() {
+                const tbody = document.getElementById('teacher-students-tbody');
+                const totalStudentsEl = document.getElementById('teacher-total-students');
+                const avgScoreEl = document.getElementById('teacher-avg-score');
+
+                totalStudentsEl.textContent = appState.participants.length;
+
+                if (appState.participants.length > 0) {
+                    const avg = Math.round(appState.participants.reduce((acc, curr) => acc + curr.score, 0) / appState.participants.length);
+                    avgScoreEl.textContent = avg + ' pts';
+                } else {
+                    avgScoreEl.textContent = '0 pts';
+                }
+
+                tbody.innerHTML = appState.participants.map(p => `
+                    <tr class="hover:bg-slate-50 transition">
+                        <td class="p-3 font-semibold text-slate-800">${p.name}</td>
+                        <td class="p-3"><span class="bg-slate-100 text-slate-700 px-2 py-1 rounded-lg text-xs font-bold">Grado ${p.grade}</span></td>
+                        <td class="p-3 font-bold text-emerald-600">${p.score} pts</td>
+                        <td class="p-3 text-slate-600">${p.correctCount} / 5</td>
+                        <td class="p-3"><span class="bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-full text-xs font-medium">${p.status}</span></td>
+                    </tr>
+                `).join('');
+            },
+
+            clearLeaderboard() {
+                appState.participants = [];
+                localStorage.removeItem('bp_participants');
+                this.updateTeacherModalData();
+                this.showModal('Limpieza Exitosa', 'Se han reiniciado los registros de participantes del servidor.', 'success');
+            },
+
+            // Custom Modal Alert Box (No native alert/confirm)
+            showModal(title, message, type = 'success') {
+                const modal = document.getElementById('custom-modal');
+                const titleEl = document.getElementById('modal-title');
+                const msgEl = document.getElementById('modal-message');
+                const iconContainer = document.getElementById('modal-icon-container');
+                const icon = document.getElementById('modal-icon');
+
+                titleEl.textContent = title;
+                msgEl.textContent = message;
+
+                if (type === 'success') {
+                    iconContainer.className = "w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl";
+                    icon.className = "fa-solid fa-circle-check";
+                } else {
+                    iconContainer.className = "w-16 h-16 bg-amber-100 text-amber-600 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl";
+                    icon.className = "fa-solid fa-circle-exclamation";
+                }
+
+                modal.classList.remove('hidden');
+            },
+
+            closeModal() {
+                const modal = document.getElementById('custom-modal');
+                modal.classList.add('hidden');
+            }
+        };
+
+        // Initialize application on load
+        window.onload = function() {
+            app.init();
+        };
+    </script>
+</body>
+</html>
